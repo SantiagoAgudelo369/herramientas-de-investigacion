@@ -3,6 +3,20 @@
 Scripts que uso para investigar sin depender de APIs de pago: buscar y transcribir videos de YouTube en cualquier
 idioma, buscar repositorios en GitHub y posts en Reddit, y seguir el dinero en billeteras de Solana.
 
+*English: research scripts that need no paid APIs: YouTube search with transcripts in any language (subtitles first,
+faster-whisper on the GPU as fallback), GitHub and Reddit search, and Solana wallet tracing with the public RPC.*
+
+## Instalación
+
+Python 3.10 o más nuevo.
+
+```bash
+git clone https://github.com/SantiagoAgudelo369/herramientas-de-investigacion
+cd herramientas-de-investigacion
+pip install -r requirements.txt
+pip install faster-whisper        # solo si vas a transcribir audio
+```
+
 ## investigar.py
 
 ```bash
@@ -18,8 +32,6 @@ python investigar.py reddit "faster-whisper windows cublas" --n 10
 - `--max 0` trae la transcripción completa (por defecto se recorta a 6.000 caracteres).
 - `WHISPER_PYTHON` apunta al intérprete que tiene faster-whisper, si no es el mismo que corre el script.
 
-Dependencias: `httpx`, `yt-dlp`, `youtube-transcript-api` y, para transcribir, `faster-whisper`.
-
 ## whisper_gpu.py
 
 Transcribe un audio con faster-whisper en la GPU. En Windows resuelve el error `cublas64_12.dll is not found`:
@@ -34,4 +46,6 @@ python whisper_gpu.py audio.m4a
 
 Rastreo de billeteras de Solana con el nodo público, sin clave. Ver [onchain/README.md](onchain/README.md).
 
-Licencia MIT.
+## Licencia
+
+MIT (archivo LICENSE).
