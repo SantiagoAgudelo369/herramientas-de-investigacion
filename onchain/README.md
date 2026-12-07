@@ -1,7 +1,7 @@
 # onchain: rastrear billeteras de Solana sin API key
 
-Scripts para seguir el dinero en Solana con el nodo público (`api.mainnet-beta.solana.com`, sin clave). Sirvieron para
-encontrar la billetera real de un trader partiendo de la única dirección que él había publicado.
+Scripts para seguir el dinero en Solana con el nodo público (`api.mainnet-beta.solana.com`, sin clave): historial de una
+billetera y a dónde se movió cada pago.
 
 Solo necesitan `httpx`. Se corren desde una carpeta de trabajo: guardan `sigs_<6 letras>.json` en la carpeta actual.
 
@@ -13,7 +13,7 @@ Solo necesitan `httpx`. Se corren desde una carpeta de trabajo: guardan `sigs_<6
 | `follow.py` | `follow.py <billetera> [n] [ultimas]` | sigue el dinero: transferencias de 0,5 SOL o más en las últimas n transacciones |
 | `toktx.py` | `toktx.py <billetera> <prefijo_firma>...` | decodifica transacciones puntuales: firmante, transferencias de SOL y de tokens con dueño de origen y destino, programas |
 | `fwd.py` | `fwd.py <direccion>...` | adónde reenvía una dirección y qué tan "caliente" es el destino (1.000 firmas en pocos minutos suele ser un pool o un exchange) |
-| `ledger2.py` | `ledger2.py <billetera>` | libro contable completo (cambio de SOL, USDC y USDT por transacción), 6 hilos sobre 3 nodos públicos; unas 30 transacciones por minuto |
+| `ledger2.py` | `ledger2.py <billetera>` | libro contable completo (cambio de SOL, USDC y USDT por transacción), 6 hilos repartidos entre los nodos públicos de la lista `RPCS`; unas 30 transacciones por minuto |
 
 ## Trampas que ya costaron tiempo
 
@@ -23,7 +23,7 @@ Solo necesitan `httpx`. Se corren desde una carpeta de trabajo: guardan `sigs_<6
 - **Una transferencia de SOL a una cuenta propia de wSOL es envolver SOL para un intercambio.** Mirar el cambio de
   tokens en la misma transacción antes de llamarla envío a un tercero.
 - Las billeteras con plata visible reciben polvo y **envenenamiento de direcciones**: direcciones parecidas a las
-  contrapartes reales (`J7JhQq…` imitando a `J7JhWv…`). La mayoría de sus transacciones son de terceros: filtrar por
+  contrapartes reales (`AbCdQq…` imitando a `AbCdWv…`). La mayoría de sus transacciones son de terceros: filtrar por
   firmante.
 - El nodo público limita fuerte a `getTransaction`: sirve para rangos de fechas puntuales. Un historial de miles de
   transacciones tarda horas.
